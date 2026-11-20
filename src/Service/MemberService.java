@@ -26,9 +26,16 @@ public class MemberService {
     }
 
     public void displayAllMember(){
-
        for(Map.Entry<Integer,Member> mapEntryIterate : memberHashMap.entrySet()){
            System.out.println(mapEntryIterate.getValue().getMemberName());
        }
+    }
+
+    public void serachByID (int id){
+        if(memberHashMap.containsKey(id)){
+            System.out.println(memberHashMap.get(id).getMemberName());
+        }else{
+            System.out.println("Does NOT Exist");
+        }
     }
 }

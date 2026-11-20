@@ -40,7 +40,10 @@ public class Librarian {
                       "6- update book info \n" +
                       "7- List All the Member\n" +
                       "8- List All the Book\n" +
-                      "9- Exit");
+                      "10- search on Member by Enter ID\n" +
+                       "11- search on book by Enter ID \n"+
+                      "12- Exit\n"
+                      );
 
               switch (scan.nextInt()) {
 
@@ -89,7 +92,22 @@ public class Librarian {
                   case 8 :
                       bookService.displayAllBooks();
                       break;
-                  case 9:
+                  case 9:{
+                      break;
+                  }
+                  case 10 :{
+                      System.out.println("Enter Member ID");
+                      int searchmemberID =scan.nextInt();
+                       memberService.serachByID(searchmemberID);
+                       break;
+                  }
+                  case 11:{
+                      System.out.println("Enter Book ID");
+                      int searchBookID = scan.nextInt();
+                     bookService.searchBookByID(searchBookID);
+                      break;
+                  }
+                  case 12:
                       System.out.println("******GoodBye******");
                       flag = false;
                       break;

@@ -36,6 +36,13 @@ public class BookService {
         }
     }
 
+    public void searchBookByID(int id){
+        if(bookHashMap.containsKey(id)){
+            System.out.println("name of the BOOK is :"+bookHashMap.get(id).getBookName());
+        }else{
+            System.out.println("Book does NOT exist");
+        }
+    }
 
 
 
