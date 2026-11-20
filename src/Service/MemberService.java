@@ -13,7 +13,7 @@ public class MemberService {
 
     public void addNewMember(int id, Member member){
         memberHashMap.put(id,member);
-        System.out.println("Member Added Successfully "+memberHashMap.get(id).getMemberName());
+        System.out.println(memberHashMap.get(id).getMemberName()+"  Added Successfully ");
     }
 
     public void removeMember(int id){

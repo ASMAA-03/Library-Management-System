@@ -14,17 +14,24 @@ public class Librarian {
 
 
     Scanner scan = new Scanner(System.in);
-    BookService bookService = new BookService();
-    private int id =0;
+    private int memberID =0;
+    private int bookID=0;
     MemberService memberService =new MemberService();
     boolean flag =true;
-    private String name;
-    Member member = new Member(name, id);
+    private String memberName ="";
+    Member member = new Member(memberName, memberID);
+
+    BookService bookService =new BookService();
+    private String bookName ="";
+    private String authorName ="";
+    private String category ="";
+    Book book =new Book(bookName ,authorName ,category);
+
 
       Librarian(){
 
           while(flag) {
-              System.out.println("* What kind of Service u Want :\n" +
+              System.out.println("\n* What kind of Service u Want :\n" +
                       "1- register new member\n" +
                       "2- insert new book \n" +
                       "3- remove member\n" +
@@ -37,26 +44,51 @@ public class Librarian {
 
               switch (scan.nextInt()) {
 
-                  case 1:
-                      scan.nextLine(); // consume leftover newline
-                      id++;
+                  case 1: {
+                      scan.nextLine();
+                      memberID++;
                       System.out.println("* Enter Member Name :");
                       String name = scan.nextLine();
                       member.setMemberName(name);
-                      memberService.addNewMember(id, member);
+                      memberService.addNewMember(memberID, member);
 
                       break;
-                  case 3:
+                  }
+                  case 2: {
+                      scan.nextLine();
+                      System.out.println("Enter Book Name :");
+                      String name = scan.nextLine();
+                      book.setBookName(name);
 
+                      System.out.println("Enter Author Name :");
+                      String bookName = scan.nextLine();
+                      book.setAuthorName(bookName);
+
+                      System.out.println("Enter Category :");
+                      String category = scan.nextLine();
+                      book.setCategory(category);
+
+                      bookService.addBook(bookID, book);
+                      break;
+                  }
+                  case 3: {
                       System.out.println("Enter the ID for the Member you want to DELETE :");
                       int deleteID = scan.nextInt();
                       memberService.removeMember(deleteID);
-
                       break;
+                  }
+                  case 4:{
+                      System.out.println("Enter the ID for Book u Want To Delete :");
+                      int id = scan.nextInt();
+                      bookService.removeBook(id);
+                   }
                   case 7:
                       memberService.displayAllMember();
                       break;
 
+                  case 8 :
+                      bookService.displayAllBooks();
+                      break;
                   case 9:
                       System.out.println("******GoodBye******");
                       flag = false;
