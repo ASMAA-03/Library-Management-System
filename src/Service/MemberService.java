@@ -9,7 +9,6 @@ import java.util.Map;
 public class MemberService {
 
     HashMap<Integer,Member> memberHashMap = new HashMap<>();
-    int id=0;
 
     public void addNewMember(int id, Member member){
         memberHashMap.put(id,member);
@@ -17,7 +16,12 @@ public class MemberService {
     }
 
     public void removeMember(int id){
-        memberHashMap.remove(id);
+        if(memberHashMap.containsKey(id)){
+            memberHashMap.remove(id);
+            System.out.println("DELETED successfully");
+        }else {
+            System.out.println("Member Does NOT EXIST");
+        }
 
     }
 

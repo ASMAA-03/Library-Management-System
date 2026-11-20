@@ -23,8 +23,12 @@ public class BookService {
         bookHashMap.put(id,book);
     }
     public void removeBook(int id){
-        //add logic for books that is not exist same with member
-        bookHashMap.remove(id);
+        if(bookHashMap.containsKey(id)){
+            bookHashMap.remove(id);
+            System.out.println("Book DELETED successfully");
+        }else{
+            System.out.println("This ID Not Exist");
+        }
     }
     public void displayAllBooks(){
         for(Map.Entry<Integer,Book> displaybook : bookHashMap.entrySet()){
