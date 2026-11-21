@@ -4,7 +4,6 @@ import Model.Member;
 
 import java.util.HashMap;
 import java.util.Map;
-//search member
 
 public class MemberService {
 

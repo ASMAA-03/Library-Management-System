@@ -36,7 +36,7 @@ public class Librarian {
                       "2- insert new book \n" +
                       "3- remove member\n" +
                       "4- delete book\n" +
-                      "5- update member info\n" +
+                      "5- \n" +
                       "6- update book info \n" +
                       "7- List All the Member\n" +
                       "8- List All the Book\n" +
@@ -70,8 +70,9 @@ public class Librarian {
                       System.out.println("Enter Category :");
                       String category = scan.nextLine();
                       book.setCategory(category);
-
+                      bookID++;
                       bookService.addBook(bookID, book);
+
                       break;
                   }
                   case 3: {
@@ -85,6 +86,14 @@ public class Librarian {
                       int id = scan.nextInt();
                       bookService.removeBook(id);
                    }
+
+                  case 6:{
+                      System.out.println();
+                      System.out.println("Id book to update");
+                      int updateId = scan.nextInt();
+                      bookService.updateBookInfos(updateId);
+                      break;
+                  }
                   case 7:
                       memberService.displayAllMember();
                       break;

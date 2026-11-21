@@ -9,8 +9,8 @@ public class Book {
     int numberPages;
     int id;
     String category;
-    //display all the books
-// make a method to generate the price by * it to pages or do something
+
+    // make a method to generate the price by * it to pages or do something
 
     public Book(String bookName ,String authorName,String category){
         this.bookName =bookName;
@@ -39,4 +39,7 @@ public class Book {
         this.authorName = authorName;
     }
 
+    public String getCategory() {
+        return category;
+    }
 }
