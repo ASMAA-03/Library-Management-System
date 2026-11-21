@@ -1,11 +1,67 @@
 package Model;
 //exception handling if user did not enter his name , last name , or enter special char instead or even numbers
 
+import Service.BookService;
+
+import java.util.Scanner;
+
 public class Member {
-    String memberName;
-    int id;
+
+    private String memberName;
+    private int id;
+    private boolean flag =true;
+    Scanner scan = new Scanner(System.in);
+
+    BookService bookService;
 
 
+    public Member(BookService bookService){
+        this.bookService=bookService;
+
+        while(flag){
+            System.out.println("\n* What kind of Service u Want :\n" +
+                    "1- search for books by ID: \n" +
+                    "2- search for books by Category  : \n" +
+                    "3- search for books by NAME : \n" +
+                    "4- see the available books : \n" +
+                    "5- borrow a book : \n" +
+                    "6- return a book : \n" +
+                    "7- Exit "
+            );
+
+
+            switch (scan.nextInt()){
+                case 1 :
+                {
+                    scan.nextLine();
+                    System.out.println("Write the ID of Book :");
+                    int bookID = scan.nextInt();
+                    bookService.searchBookByID(bookID);
+                    break;
+                }
+                case 2 :{
+                    scan.nextLine();
+                    System.out.println("Write the Category of Book that u looking for :");
+                    String category = scan.nextLine();
+                     try{
+                         Category c =Category.valueOf(category.toUpperCase());
+                         bookService.displayBooksByCategory(c);
+                     }catch (IllegalArgumentException e){
+                         System.out.println("Does Not Exist");
+                     }
+                    break;
+                }
+                case 7: {
+                    scan.nextLine();
+                    System.out.println("******GoodBye******");
+                    flag = false;
+                    break;
+                }
+            }
+
+
+        }
+    }
 
     public Member(String memberName , int id){
         this.memberName =memberName;

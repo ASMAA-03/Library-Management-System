@@ -4,14 +4,7 @@ import Service.MemberService;
 import java.util.Scanner;
 
 public class Librarian {
-
-    // insert new book
-    // remove book
-    //update book infos
-    //search book
-    //search author
     //every member should take just one book
-
 
     Scanner scan = new Scanner(System.in);
     private int memberID =0;
@@ -21,14 +14,14 @@ public class Librarian {
     private String memberName ="";
     Member member = new Member(memberName, memberID);
 
-    BookService bookService =new BookService();
     private String bookName ="";
     private String authorName ="";
-    private String category ="";
+
+    Category category ;
     Book book =new Book(bookName ,authorName ,category);
 
 
-      Librarian(){
+      Librarian(BookService bookService){
 
           while(flag) {
               System.out.println("\n* What kind of Service u Want :\n" +
@@ -42,7 +35,8 @@ public class Librarian {
                       "8- List All the Book\n" +
                       "10- search on Member by Enter ID\n" +
                        "11- search on book by Enter ID \n"+
-                      "12- Exit\n"
+                      "12- Exit\n" +
+                       "13-Go To Member \n"
                       );
 
               switch (scan.nextInt()) {
@@ -68,11 +62,17 @@ public class Librarian {
                       book.setAuthorName(bookName);
 
                       System.out.println("Enter Category :");
-                      String category = scan.nextLine();
-                      book.setCategory(category);
-                      bookID++;
-                      bookService.addBook(bookID, book);
-
+                      for(Category categoryName :Category.values()){
+                          System.out.println(categoryName);
+                      }
+                      try {
+                          String category = scan.nextLine().toUpperCase();
+                          book.setCategory(Category.valueOf(category));
+                          bookID++;
+                          bookService.addBook(bookID, book);
+                      }catch (IllegalArgumentException e){
+                          System.out.println("OKTOB MNE7777");
+                      }
                       break;
                   }
                   case 3: {
@@ -85,6 +85,7 @@ public class Librarian {
                       System.out.println("Enter the ID for Book u Want To Delete :");
                       int id = scan.nextInt();
                       bookService.removeBook(id);
+                      break;
                    }
 
                   case 6:{
@@ -106,8 +107,8 @@ public class Librarian {
                   }
                   case 10 :{
                       System.out.println("Enter Member ID");
-                      int searchmemberID =scan.nextInt();
-                       memberService.serachByID(searchmemberID);
+                      int searchMemberID =scan.nextInt();
+                       memberService.serachByID(searchMemberID);
                        break;
                   }
                   case 11:{
@@ -120,6 +121,10 @@ public class Librarian {
                       System.out.println("******GoodBye******");
                       flag = false;
                       break;
+                  case 13:{
+                      new Member(bookService);
+                      break;
+                  }
               }
           }
       }

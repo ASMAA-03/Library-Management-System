@@ -3,27 +3,20 @@ package Model;
 public class Book {
     String  authorName;
     String  bookName;
-    //if it is taken or not
     boolean isAvailable;
     int price;
     int numberPages;
-    int id;
-    String category;
+    private Category category;
 
     // make a method to generate the price by * it to pages or do something
 
-    public Book(String bookName ,String authorName,String category){
+    public Book(String bookName ,String authorName,Category category){
         this.bookName =bookName;
         this.authorName =authorName;
         this.category =category;
     }
 
-
-    public String getAuthorName() {
-        return authorName;
-    }
-
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
@@ -39,7 +32,7 @@ public class Book {
         this.authorName = authorName;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 }
