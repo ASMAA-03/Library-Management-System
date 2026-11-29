@@ -1,13 +1,25 @@
 package Service;
 
+import Model.Category;
 import Model.Member;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 public class MemberService {
 
     HashMap<Integer,Member> memberHashMap = new HashMap<>();
+
+    public MemberService(){
+
+    }
+    public MemberService(BookService bookService){
+
+    }
+
+
+
 
     public void addNewMember(int id, Member member){
         memberHashMap.put(id,member);

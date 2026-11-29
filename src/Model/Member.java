@@ -2,6 +2,7 @@ package Model;
 //exception handling if user did not enter his name , last name , or enter special char instead or even numbers
 
 import Service.BookService;
+import Service.MemberService;
 
 import java.util.Scanner;
 
@@ -9,15 +10,11 @@ public class Member {
 
     private String memberName;
     private int id;
-    private boolean flag =true;
     Scanner scan = new Scanner(System.in);
-
-    BookService bookService;
+   private boolean flag =true ;
 
 
     public Member(BookService bookService){
-        this.bookService=bookService;
-
         while(flag){
             System.out.println("\n* What kind of Service u Want :\n" +
                     "1- search for books by ID: \n" +
@@ -26,7 +23,8 @@ public class Member {
                     "4- see the available books : \n" +
                     "5- borrow a book : \n" +
                     "6- return a book : \n" +
-                    "7- Exit "
+                    "7- Go To Librarian  : \n" +
+                    "8- Exit "
             );
 
 
@@ -43,15 +41,19 @@ public class Member {
                     scan.nextLine();
                     System.out.println("Write the Category of Book that u looking for :");
                     String category = scan.nextLine();
-                     try{
-                         Category c =Category.valueOf(category.toUpperCase());
-                         bookService.displayBooksByCategory(c);
-                     }catch (IllegalArgumentException e){
-                         System.out.println("Does Not Exist");
-                     }
+                    try{
+                        Category c =Category.valueOf(category.toUpperCase());
+                        bookService.displayBooksByCategory(c);
+                    }catch (IllegalArgumentException e){
+                        System.out.println("Does Not Exist");
+                    }
                     break;
                 }
-                case 7: {
+                case 7 :{
+                    new Librarian(bookService);
+                    break;
+                }
+                case 8: {
                     scan.nextLine();
                     System.out.println("******GoodBye******");
                     flag = false;

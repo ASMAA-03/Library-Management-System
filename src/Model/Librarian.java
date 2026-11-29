@@ -132,6 +132,7 @@ public class Librarian {
                        break;
                    }
                    case 12:
+                       scan.nextLine();
                        System.out.println("******GoodBye******");
                        flag = false;
                        break;
