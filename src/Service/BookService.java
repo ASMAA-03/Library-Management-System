@@ -38,7 +38,7 @@ public class BookService {
 
     public void displayAllBooks(){
         for(Map.Entry<Integer,Book> displaybook : bookHashMap.entrySet()){
-            System.out.println(displaybook.getValue().getBookName());
+            System.out.println(displaybook.getValue().getBookName() + " " + displaybook.getValue().getAuthorName() + " " +displaybook.getValue().getCategory());
         }
     }
 
@@ -53,7 +53,7 @@ public class BookService {
     public void displayBooksByCategory(Category category){
         for (Book book : bookHashMap.values()){
             if(book.getCategory() == category){
-                System.out.println(category+" :"+ book.getBookName());
+                System.out.println(category+" :"+ book.getBookName() + " " + book.getCategory() + " " + book.getAuthorName());
             }else{
                 System.out.println(" does NOT exist");
             }
@@ -62,41 +62,60 @@ public class BookService {
     }
 
     public void updateBookInfos(int id){
-        if(bookHashMap.containsKey(id)){
-        System.out.println("what info about book u want to update\n" +
-                "1- Name \n" +
-                "2- Category\n" +
-                "3- Author Name");
+        if(bookHashMap.containsKey(id)) {
+            System.out.println("what info about book u want to update\n" +
+                    "1- Name \n" +
+                    "2- Category\n" +
+                    "3- Author Name");
+            try {
+                int choice = scanner.nextInt();
 
-        switch (scanner.nextInt()) {
-            case 1: {
-                scanner.nextLine();
-                System.out.println("Write the new Name :");
-                String nameOfBook = scanner.nextLine();
+                switch (choice) {
+                    case 1: {
+                        scanner.nextLine();
+                        System.out.println("Write the new Name :");
+                        String nameOfBook = scanner.nextLine();
 
-                book = bookHashMap.get(id);
-                book.setBookName(nameOfBook);
+                        book = bookHashMap.get(id);
+                        book.setBookName(nameOfBook);
+                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
+                        break;
+                    }
+                    case 2: {
+                        scanner.nextLine();
 
-                break;
+                        System.out.println("Write the new Category :\n" +
+                                "    PROGRAMMING,\n" +
+                                "    SCIENCE,\n" +
+                                "    HISTORY,\n" +
+                                "    FICTION,\n" +
+                                "    ROMANCE,\n" +
+                                "    PSYCHOLOGY,\n" +
+                                "    PHILOSOPHY");
+
+                        String newCategory = scanner.nextLine();
+                        book = bookHashMap.get(id);
+                        book.setCategory(Category.valueOf(newCategory));
+                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
+                        break;
+                    }
+                    case 3: {
+                        scanner.nextLine();
+
+                        System.out.println("Write the new Author Name :");
+                        String newAuthorName = scanner.nextLine();
+                        book = bookHashMap.get(id);
+                        book.setAuthorName(newAuthorName);
+                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
+                        break;
+                    }
+                }}catch (IllegalArgumentException e){
+                System.out.println("Just Numbers Allowd");
             }
-            case 2: {
-                System.out.println("Write the new Category :");
-                String newCategory = scanner.nextLine();
-                book = bookHashMap.get(id);
-                book.setCategory(Category.valueOf(newCategory));
-                break;
+            }else{
+                System.out.println("ID does NOT exist");
             }
-            case 3: {
-                System.out.println("Write the new Author Name :");
-                String newAuthorName = scanner.nextLine();
-                book = bookHashMap.get(id);
-                book.setAuthorName(newAuthorName);
-                break;
-            }
-        }
-        }else {
-            System.out.println("ID does NOT exist");
-        }
+
     }
 
 

@@ -30,7 +30,7 @@ public class MemberService {
        }
     }
 
-    public void serachByID (int id){
+    public void searchByID(int id){
         if(memberHashMap.containsKey(id)){
             System.out.println(memberHashMap.get(id).getMemberName());
         }else{

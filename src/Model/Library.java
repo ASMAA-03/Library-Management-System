@@ -17,7 +17,7 @@ public class Library {
                 "*****\n\n " +
                 "* Are u a \n" +
                 " 1- librarian \n " +
-                " 2- member \n"
+                "2- member \n"
         );
 
         int choice = scan.nextInt();

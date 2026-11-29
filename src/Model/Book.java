@@ -32,6 +32,10 @@ public class Book {
         this.authorName = authorName;
     }
 
+    public String getAuthorName() {
+        return authorName;
+    }
+
     public Category getCategory() {
         return category;
     }
