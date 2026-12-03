@@ -1,99 +1,69 @@
 # Library Management System (LMS)
 
-A simple **Library Management System** built with Java. This project is a menu-driven console application that allows librarians to manage books and members, while members can search for books, check their availability, and borrow or return them.
+A console-based Library Management System built with Java and Object-Oriented Programming (OOP) principles. The application allows librarians to manage books and members, while members can browse the library, search for books, and borrow or return them.
 
 ## Features
 
-### Book Management
-- Add new books.
-- Remove books using their IDs.
-- Display all books.
-- Search for books by:
-  - ID
-  - Name
-  - Author
-- Update book information:
-  - Book name
-  - Author name
-  - Category
-- Manage book availability using an enum-based status.
+### Librarian
+- Add new books to the library.
+- Manage book information.
+- Register and manage library members.
+- View available books.
 
-### Member Management
-- Register new members.
-- Remove members using their IDs.
-- Display all registered members.
-- Search for members by ID.
-
-### Member Features
+### Member
+- Browse the library's books.
 - Search for books.
-- Browse books by category.
 - Check book availability.
 - Borrow available books.
 - Return borrowed books.
 
-## Technologies Used
-- Java
-- Object-Oriented Programming (OOP)
-- HashMap
-- Enum
-- Java Collections Framework
+## Technologies & Concepts
+
+- **Java 25** – Main programming language.
+- **Maven** – Dependency management and build automation.
+- **JUnit 5** – Configured for unit testing.
+- **Object-Oriented Programming (OOP)** – Classes, objects, encapsulation, and relationships.
+- **Collections Framework** – Using HashMap to manage books and members.
+- **Enums** – Representing book categories and availability status.
 
 ## Project Structure
 
 ```text
 LibraryManagementSystem/
 │
-└── src/
-<<<<<<< HEAD
-    ├── java.java.Main.java
-    │
-    ├── main.Model/
-=======
-    ├── Model/
->>>>>>> aea616798ed2ad5eed209e4a8c8718e9df3636e3
-    │   ├── Book.java
-    │   ├── Category.java
-    │   ├── Librarian.java
-    │   ├── Library.java
-    │   ├── Member.java
-    │   └── Status.java
-    │
-<<<<<<< HEAD
-    └── main.Service/
-        ├── BookService.java
-        └── MemberService.java
-=======
-    ├── Service/
-    │   ├── BookService.java
-    │   └── MemberService.java
-    │
-    └── Main.java
->>>>>>> aea616798ed2ad5eed209e4a8c8718e9df3636e3
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   ├── Model/
+│   │   │   ├── Service/
+│   │   │   └── Main.java
+│   │   │
+│   │   └── resources/
+│   │
+│   └── test/
+│       ├── java/
+│       └── resources/
+│
+├── pom.xml
+└── README.md
 ```
 
-## Concepts Practiced
-- Encapsulation
-- Classes and Objects
-- Constructors
-- Getters and Setters
-- Enums
-- HashMap
-- Java Collections Framework
-- CRUD Operations
-- Object References
-- Loops and Conditional Statements
-- Methods and Packages
+## Testing
 
-## How to Run
+JUnit 5 has been added to the project through Maven.
+
+Unit tests will be implemented to verify the behavior of the application's classes and methods.
+
+## Build & Run
 
 1. Clone the repository:
 
 ```bash
-git clone REPOSITORY_URL
+git clone <repository-url>
 ```
 
-2. Open the project in your preferred Java IDE.
+2. Open the project in IntelliJ IDEA.
 
-3. Run `java.java.Main.java`.
+3. Load the Maven project and its dependencies.
 
-4. Follow the menu instructions in the console.
+4. Run `Main.java` to start the application.
