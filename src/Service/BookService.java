@@ -150,15 +150,26 @@ public class BookService {
       if(!found){
           System.out.println("Book is Not Found ");
       }
-
         }
 
 
-    public void returnBook(int bookID){
-        if(!bookHashMap.containsKey(bookID)){
-            System.out.println(" Great job ");
-        }else{
-            System.out.println("Book is not exist");
+    public void returnBook(int bookID) {
+
+        if (bookHashMap.containsKey(bookID)) {
+
+            Book book = bookHashMap.get(bookID);
+
+            Status st = book.getStatus();
+
+            if (st == Status.UNAVAILABLE) {
+                book.setStatus(Status.AVAILABLE);
+                System.out.println("Book Returned Successfully");
+            } else {
+                System.out.println("Book is Already Available!");
+            }
+
+        } else {
+            System.out.println("Book Not Found");
         }
     }
 

@@ -68,7 +68,11 @@ public class Member {
                     break;
                 }
                 case 6 : {
-
+                  scan.nextLine();
+                    System.out.println("Write the book ID");
+                    int bookID = scan.nextInt();
+                    bookService.returnBook(bookID);
+                    break;
                 }
                 case 7 :{
                     new Librarian(bookService);
