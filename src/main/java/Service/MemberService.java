@@ -1,12 +1,9 @@
 package Service;
 
-import Model.Book;
-import Model.Category;
 import Model.Member;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Scanner;
 
 public class MemberService {
 

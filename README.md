@@ -40,14 +40,14 @@ A simple **Library Management System** built with Java. The project allows a lib
 LibraryManagementSystem/
 │
 └── src/
-    ├── Main.java
+    ├── java.java.Main.java
     │
-    ├── Model/
+    ├── main.Model/
     │   ├── Book.java
     │   ├── Member.java
     │   └── Category.java
     │
-    └── Service/
+    └── main.Service/
         ├── BookService.java
         └── MemberService.java
 ```
@@ -72,6 +72,6 @@ git clone REPOSITORY_URL
 
 2. Open the project in your preferred Java IDE.
 
-3. Run `Main.java`.
+3. Run `java.java.Main.java`.
 
 4. Follow the menu instructions in the console.

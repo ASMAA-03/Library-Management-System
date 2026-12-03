@@ -16,7 +16,7 @@ public class Member {
 
     public Member(BookService bookService){
         while(flag){
-            System.out.println("\n* What kind of Service u Want :\n" +
+            System.out.println("\n* What kind of main.Service u Want :\n" +
                     "1- search for books by ID: \n" +
                     "2- search for books by Category  : \n" +
                     "3- search for books by NAME : \n" +

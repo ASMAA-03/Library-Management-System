@@ -24,7 +24,7 @@ public class Librarian {
       Librarian(BookService bookService){
 
           while(flag) {
-              System.out.println("\n* What kind of Service u Want :\n" +
+              System.out.println("\n* What kind of main.Service u Want :\n" +
                       "1- register new member\n" +
                       "2- insert new book \n" +
                       "3- remove member\n" +
