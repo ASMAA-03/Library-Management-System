@@ -1,6 +1,7 @@
 package Service;
 import Model.Book;
 import Model.Category;
+import Model.Status;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -18,12 +19,16 @@ public class BookService {
 
     Book book =new Book(bookName,authorName,category);
 
+    private Status status;
+
+
     public BookService(){
 
     }
 
     public void addBook(int id ,Book book){
         bookHashMap.put(id,book);
+        book.setStatus(Status.AVAILABLE);
         System.out.println("Added Successfully :" + bookHashMap.get(id).getBookName());
     }
 
@@ -44,7 +49,7 @@ public class BookService {
 
     public void searchBookByID(int id){
         if(bookHashMap.containsKey(id)){
-            System.out.println("name of the BOOK is :"+bookHashMap.get(id).getBookName());
+            System.out.println("name of the BOOK is :"+bookHashMap.get(id).getBookName() + " " + bookHashMap.get(id).getStatus());
         }else{
             System.out.println("Book does NOT exist");
         }
@@ -53,7 +58,7 @@ public class BookService {
     public void displayBooksByCategory(Category category){
         for (Book book : bookHashMap.values()){
             if(book.getCategory() == category){
-                System.out.println(category+" :"+ book.getBookName() + " " + book.getCategory() + " " + book.getAuthorName());
+                System.out.println(category+" :"+ book.getBookName() + " " + book.getCategory() + " " + book.getAuthorName() + " "+ book.getStatus());
             }else{
                 System.out.println(" does NOT exist");
             }
@@ -125,6 +130,36 @@ public class BookService {
                 System.out.println("ID does NOT exist");
             }
 
+    }
+
+
+    public void borrowBook(String bookName){
+        boolean found = false;
+      for(Book book : bookHashMap.values()){
+          Status st = book.getStatus();
+          if(book.getBookName().equals(bookName) ){
+              found = true;
+              if (st == Status.AVAILABLE){
+                  System.out.println("Book is FOUND and AVAILABLE");
+                  book.setStatus(Status.UNAVAILABLE);
+              }else{
+                  System.out.println("Book is Already Borrowed ");
+              }
+          }
+      }
+      if(!found){
+          System.out.println("Book is Not Found ");
+      }
+
+        }
+
+
+    public void returnBook(int bookID){
+        if(!bookHashMap.containsKey(bookID)){
+            System.out.println(" Great job ");
+        }else{
+            System.out.println("Book is not exist");
+        }
     }
 
 

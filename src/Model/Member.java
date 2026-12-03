@@ -20,7 +20,7 @@ public class Member {
                     "1- search for books by ID: \n" +
                     "2- search for books by Category  : \n" +
                     "3- search for books by NAME : \n" +
-                    "4- see the available books : \n" +
+                    "4- see the ALL books : \n" +
                     "5- borrow a book : \n" +
                     "6- return a book : \n" +
                     "7- Go To Librarian  : \n" +
@@ -61,7 +61,11 @@ public class Member {
                  break;
                 }
                 case 5 :{
-
+                 scan.nextLine();
+                    System.out.println("Write the book name u want to borrow :");
+                    String bookName = scan.nextLine();
+                    bookService.borrowBook(bookName);
+                    break;
                 }
                 case 6 : {
 

@@ -3,10 +3,10 @@ package Model;
 public class Book {
     String  authorName;
     String  bookName;
-    boolean isAvailable;
     int price;
     int numberPages;
     private Category category;
+    private Status status;
 
     // make a method to generate the price by * it to pages or do something
 
@@ -38,5 +38,13 @@ public class Book {
 
     public Category getCategory() {
         return category;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
     }
 }
