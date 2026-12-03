@@ -1,6 +1,6 @@
 # Library Management System (LMS)
 
-A simple **Library Management System** built with Java. The project allows a librarian to manage books and members through a menu-driven console application.
+A simple **Library Management System** built with Java. This project is a menu-driven console application that allows librarians to manage books and members, while members can search for books, check their availability, and borrow or return them.
 
 ## Features
 
@@ -8,24 +8,28 @@ A simple **Library Management System** built with Java. The project allows a lib
 - Add new books.
 - Remove books using their IDs.
 - Display all books.
-- Search for a book by ID.
+- Search for books by:
+  - ID
+  - Name
+  - Author
 - Update book information:
   - Book name
   - Author name
   - Category
-- Choose book categories from predefined categories using an `enum`.
+- Manage book availability using an enum-based status.
 
 ### Member Management
 - Register new members.
 - Remove members using their IDs.
 - Display all registered members.
-- Search for a member by ID.
+- Search for members by ID.
 
 ### Member Features
 - Search for books.
 - Browse books by category.
 - Check book availability.
-- Borrow and return books. *(Planned feature)*
+- Borrow available books.
+- Return borrowed books.
 
 ## Technologies Used
 - Java
@@ -40,16 +44,19 @@ A simple **Library Management System** built with Java. The project allows a lib
 LibraryManagementSystem/
 │
 └── src/
-    ├── Main.java
-    │
     ├── Model/
     │   ├── Book.java
+    │   ├── Category.java
+    │   ├── Librarian.java
+    │   ├── Library.java
     │   ├── Member.java
-    │   └── Category.java
+    │   └── Status.java
     │
-    └── Service/
-        ├── BookService.java
-        └── MemberService.java
+    ├── Service/
+    │   ├── BookService.java
+    │   └── MemberService.java
+    │
+    └── Main.java
 ```
 
 ## Concepts Practiced
@@ -59,6 +66,9 @@ LibraryManagementSystem/
 - Getters and Setters
 - Enums
 - HashMap
+- Java Collections Framework
+- CRUD Operations
+- Object References
 - Loops and Conditional Statements
 - Methods and Packages
 
