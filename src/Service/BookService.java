@@ -60,6 +60,15 @@ public class BookService {
         }
 
     }
+    public void displayBooksByName(String bookName){
+        for (Book book : bookHashMap.values()){
+            if(book.getBookName().equals(bookName)){
+                System.out.println(bookName + " Exist ");
+            }else {
+                System.out.println(" does NOT exist");
+            }
+        }
+    }
 
     public void updateBookInfos(int id){
         if(bookHashMap.containsKey(id)) {

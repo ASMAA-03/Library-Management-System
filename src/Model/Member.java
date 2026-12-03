@@ -12,7 +12,7 @@ public class Member {
     private int id;
     Scanner scan = new Scanner(System.in);
    private boolean flag =true ;
-
+   MemberService memberService = new MemberService();
 
     public Member(BookService bookService){
         while(flag){
@@ -48,6 +48,23 @@ public class Member {
                         System.out.println("Does Not Exist");
                     }
                     break;
+                }
+                case 3:{
+                    scan.nextLine();
+                    System.out.println("Write the book name :");
+                    String bookName =scan.nextLine().toLowerCase();
+                    bookService.displayBooksByName(bookName);
+                    break;
+                }
+                case 4 :{
+                 bookService.displayAllBooks();
+                 break;
+                }
+                case 5 :{
+
+                }
+                case 6 : {
+
                 }
                 case 7 :{
                     new Librarian(bookService);
