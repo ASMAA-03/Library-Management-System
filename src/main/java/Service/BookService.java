@@ -7,8 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-//every member should take just one book
-
 public class BookService {
 
     HashMap<Integer,Book> bookHashMap =new HashMap<>();
@@ -18,9 +16,6 @@ public class BookService {
     private Category category;
 
     Book book =new Book(bookName,authorName,category);
-
-    private Status status;
-
 
     public BookService(){
 
@@ -47,11 +42,13 @@ public class BookService {
         }
     }
 
-    public void searchBookByID(int id){
+    public Book searchBookByID(int id){
         if(bookHashMap.containsKey(id)){
             System.out.println("name of the BOOK is :"+bookHashMap.get(id).getBookName() + " " + bookHashMap.get(id).getStatus());
+            return bookHashMap.get(id);
         }else{
             System.out.println("Book does NOT exist");
+            return null;
         }
     }
 

@@ -1,0 +1,9 @@
+Model\Book.class
+Main.class
+Service\BookService.class
+Model\Category.class
+Model\Library.class
+Model\Member.class
+Model\Status.class
+Model\Librarian.class
+Service\MemberService.class

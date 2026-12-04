@@ -3,12 +3,8 @@ package Model;
 public class Book {
     String  authorName;
     String  bookName;
-    int price;
-    int numberPages;
     private Category category;
     private Status status;
-
-    // make a method to generate the price by * it to pages or do something
 
     public Book(String bookName ,String authorName,Category category){
         this.bookName =bookName;
