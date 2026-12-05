@@ -61,18 +61,19 @@ public class BookServiceTest {
     }
 
     @Test
-    void testDisplayBooks(){
-        PrintStream og= System.out;
+    void testDisplayBooks() {
+        PrintStream og = System.out;
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
-
-        bookService.addBook(1, book);
-        bookService.displayAllBooks();
-
-        String result = out.toString();
-        assertTrue(result.contains("Clean Code"));
-        System.setOut(og);
-     }
+        try {
+            bookService.addBook(1, book);
+            bookService.displayAllBooks();
+            String result = out.toString();
+            assertTrue(result.contains("Clean Code"));
+        } finally {
+            System.setOut(og);
+        }
+    }
 
 
      @Test
