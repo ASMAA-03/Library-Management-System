@@ -1,42 +1,83 @@
 package library.Service;
-
 import Model.Book;
 import Model.Category;
 import Model.Status;
 import Service.BookService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BookServiceTest {
 
+    BookService bookService;
+    Book book;
+    String bookName;
+    String authorName;
+    Category category;
+
+    @BeforeEach
+    void setUp() {
+        bookService = new BookService();
+
+        bookName = "Clean Code";
+        authorName = "Robert Martin";
+        category = Category.PROGRAMMING;
+
+        book = new Book(bookName, authorName, category);
+    }
+
     @Test
     void testAddBook() {
-     BookService bookService = new BookService();
-        String bookName = "Clean Code";
-        String authorName = "Robert Martin";
-        Category category = Category.PROGRAMMING;
-        int bookID =1;
-        Book book = new Book(bookName, authorName, category);
-        bookService.addBook( bookID, book);
-          assertEquals(Status.AVAILABLE,book.getStatus());
-          assertEquals(book,bookService.searchBookByID(bookID));
-          int invalidID=0;
-          assertNull(bookService.searchBookByID(invalidID));
+        int bookID = 1;
+        bookService.addBook(bookID, book);
+
+        assertEquals(Status.AVAILABLE, book.getStatus());
+        assertNotNull(bookService.searchBookByID(bookID));
     }
 
     @Test
     void testSearchBookByID() {
-       BookService bookService =new BookService();
-        String bookName = "Clean Code";
-        String authorName = "Robert Martin";
-        Category category = Category.PROGRAMMING;
         int firstBookID = 1;
         int secBookID = 2;
-       Book book = new Book(bookName,authorName,category);
-       bookService.addBook(firstBookID,book);
-       assertNull(bookService.searchBookByID(secBookID));
+        bookService.addBook(firstBookID, book);
+        assertEquals(book, bookService.searchBookByID(firstBookID));
+        assertNull(bookService.searchBookByID(secBookID));
     }
 
+    @Test
+    void testRemoveBook() {
+
+        bookService.addBook(1, book);
+        bookService.removeBook(1);
+        assertNull(bookService.searchBookByID(1));
+        int nonExistingID =2;
+        bookService.removeBook(nonExistingID);
+        assertNull(bookService.searchBookByID(2));
+    }
+
+    @Test
+    void testDisplayBooks(){
+        PrintStream og= System.out;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        bookService.addBook(1, book);
+        bookService.displayAllBooks();
+
+        String result = out.toString();
+        assertTrue(result.contains("Clean Code"));
+        System.setOut(og);
+     }
+
+
+     @Test
+    void testNonExistingBook(){
+
+     }
 
 }
