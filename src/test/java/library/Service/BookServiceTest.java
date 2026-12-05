@@ -6,7 +6,6 @@ import Service.BookService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
@@ -75,10 +74,30 @@ public class BookServiceTest {
         }
     }
 
+    @Test
+    void testBorrowBook(){
+        bookService.addBook(1,book);
+        bookService.borrowBook(bookName);
+        assertEquals(Status.UNAVAILABLE, book.getStatus());
+    }
 
-     @Test
-    void testNonExistingBook(){
+    @Test
+    void testBorrowNonExistingBook() {
+        PrintStream og = System.out;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
 
-     }
+        System.setOut(new PrintStream(out));
+
+        try {
+            bookService.borrowBook("Unknown Book");
+
+            String result = out.toString();
+
+            assertTrue(result.contains("Book is Not Found"));
+
+        } finally {
+            System.setOut(og);
+        }
+    }
 
 }
