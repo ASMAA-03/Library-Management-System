@@ -1,5 +1,5 @@
-# Created at 2026-12-06T21:27:51.242
-Thread dump for process (11624@LENOVOV15):
+# Created at 2026-12-06T23:44:43.850
+Thread dump for process (10596@LENOVOV15):
 "main" 
    java.lang.Thread.State: TIMED_WAITING
         at java.base@26.0.1/jdk.internal.misc.Unsafe.park(Native Method)
@@ -73,11 +73,24 @@ Thread dump for process (11624@LENOVOV15):
         at java.base@26.0.1/java.lang.Thread.runWith(Thread.java:1529)
         at java.base@26.0.1/java.lang.Thread.run(Thread.java:1516)
 
+"surefire-forkedjvm-last-ditch-daemon-shutdown-thread-30s" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@26.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@26.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:271)
+        at java.base@26.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1803)
+        at java.base@26.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1166)
+        at java.base@26.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:883)
+        at java.base@26.0.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1016)
+        at java.base@26.0.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1076)
+        at java.base@26.0.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+        at java.base@26.0.1/java.lang.Thread.runWith(Thread.java:1529)
+        at java.base@26.0.1/java.lang.Thread.run(Thread.java:1516)
 
 
-# Created at 2026-12-06T21:27:51.248
+
+# Created at 2026-12-06T23:44:43.858
 Exiting self fork JVM. Received SHUTDOWN command from Maven shutdown hook.
-Thread dump before exiting the process (11624@LENOVOV15):
+Thread dump before exiting the process (10596@LENOVOV15):
 "main" 
    java.lang.Thread.State: TIMED_WAITING
         at java.base@26.0.1/jdk.internal.misc.Unsafe.park(Native Method)

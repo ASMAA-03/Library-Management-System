@@ -52,11 +52,9 @@ public class BookServiceTest {
 
     @Test
     void testAddBook() {
-        int bookID = 1;
-        bookService.addBook(bookID, book);
-
+        bookService.addBook(1, book);
         assertEquals(Status.AVAILABLE, book.getStatus());
-        assertNotNull(bookService.searchBookByID(bookID));
+        assertNotNull(bookService.searchBookByID(1));
     }
 
     @Test
@@ -88,7 +86,7 @@ public class BookServiceTest {
 
     @Test
     void testBorrowNonExistingBook() {
-            bookService.borrowBook("Unknown Book");
+            bookService.borrowBook("White nights");
             String result = outputStream.toString();
             assertTrue(result.contains("Book is Not Found"));
     }

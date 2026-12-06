@@ -40,11 +40,13 @@ public class MemberService {
        }
     }
 
-    public void searchByID(int id){
+    public Member searchByID(int id){
         if(memberHashMap.containsKey(id)){
             System.out.println(memberHashMap.get(id).getMemberName());
+            return memberHashMap.get(id);
         }else{
             System.out.println("Does NOT Exist");
+            return null;
         }
     }
 
