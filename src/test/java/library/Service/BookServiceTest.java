@@ -38,9 +38,7 @@ public class BookServiceTest {
         outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
 
-        inputStream = new ByteArrayInputStream("1\nClean code updated\n".getBytes());
         stream = System.in;
-        System.setIn(inputStream);
         bookService = new BookService();
     }
 
@@ -129,10 +127,35 @@ public class BookServiceTest {
 
    @Test
     void testUpdate(){
-        bookService.addBook(1,book);
+       inputStream = new ByteArrayInputStream("1\nClean code updated\n".getBytes());
+       System.setIn(inputStream);
+       bookService = new BookService();
+       bookService.addBook(1,book);
         bookService.updateBookInfos(1);
         assertEquals("Clean code updated",book.getBookName());
    }
 
+   @Test
+    void testUpdateCategory(){
+       inputStream = new ByteArrayInputStream("2\nFICTION\n".getBytes());
+       System.setIn(inputStream);
+       bookService = new BookService();
+
+       bookService.addBook(1,book);
+        bookService.updateBookInfos(1);
+
+        assertEquals(Category.FICTION , book.getCategory());
+}
+
+
+@Test
+    void testUpdateAuthor(){
+        inputStream = new ByteArrayInputStream("3\nKafka\n".getBytes());
+        System.setIn(inputStream);
+        bookService = new BookService();
+        bookService.addBook(1,book);
+        bookService.updateBookInfos(1);
+        assertEquals("Kafka" , book.getAuthorName());
+}
 
 }
