@@ -16,7 +16,7 @@ public class MemberServiceTest {
 
     @BeforeEach
     void setUp(){
-        member = new Member("ِAsma",1);
+        member = new Member("Asma",1);
         memberService =new MemberService();
         outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
@@ -44,12 +44,47 @@ public class MemberServiceTest {
     }
 
     @Test
-    void testDisplayBooks(){
+    void testDisplayMembers(){
         memberService.addNewMember(1,member);
         memberService.displayAllMember();
         String result = outputStream.toString();
         assertTrue(result.contains("Asma"));
     }
 
+@Test
+    void testDisplayNonExistingMember(){
+        memberService.displayAllMember();
+        String result = outputStream.toString();
+        assertTrue(result.isEmpty());
+}
+
+@Test
+    void testSearchExistingMember(){
+        memberService.addNewMember(1,member);
+        assertEquals("Asma" ,memberService.searchByID(1).getMemberName());
+}
+
+@Test
+    void testSearchNonExistingMember(){
+    assertNull(memberService.searchByID(2));
+}
+
+@Test
+    void testAddMultipleMembers(){
+        memberService.addNewMember(1,member);
+        Member member2 = new Member("Kafka",2);
+        memberService.addNewMember(2,member2);
+        assertEquals("Asma" ,memberService.searchByID(1).getMemberName());
+        assertEquals("Kafka",memberService.searchByID(2).getMemberName());
+}
+@Test
+    void testRemoveOneMember(){
+    memberService.addNewMember(1,member);
+    Member member2 = new Member("Kafka",2);
+    memberService.addNewMember(2,member2);
+    memberService.removeMember(1);
+    assertEquals("Kafka",memberService.searchByID(2).getMemberName());
+    assertNull(memberService.searchByID(1));
+    }
 
 }
