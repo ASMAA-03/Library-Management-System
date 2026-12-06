@@ -3,6 +3,7 @@ import Model.Book;
 import Model.Category;
 import Model.Status;
 import Service.BookService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -18,6 +19,9 @@ public class BookServiceTest {
     String bookName;
     String authorName;
     Category category;
+    PrintStream printStream ;
+    ByteArrayOutputStream outputStream ;
+
 
     @BeforeEach
     void setUp() {
@@ -28,7 +32,17 @@ public class BookServiceTest {
         category = Category.PROGRAMMING;
 
         book = new Book(bookName, authorName, category);
+        printStream =System.out;
+        outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
     }
+
+    @AfterEach
+    void restoreOutput() {
+        System.setOut(printStream);
+    }
+
+
 
     @Test
     void testAddBook() {
@@ -50,7 +64,6 @@ public class BookServiceTest {
 
     @Test
     void testRemoveBook() {
-
         bookService.addBook(1, book);
         bookService.removeBook(1);
         assertNull(bookService.searchBookByID(1));
@@ -59,20 +72,6 @@ public class BookServiceTest {
         assertNull(bookService.searchBookByID(2));
     }
 
-    @Test
-    void testDisplayBooks() {
-        PrintStream og = System.out;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-        try {
-            bookService.addBook(1, book);
-            bookService.displayAllBooks();
-            String result = out.toString();
-            assertTrue(result.contains("Clean Code"));
-        } finally {
-            System.setOut(og);
-        }
-    }
 
     @Test
     void testBorrowBook(){
@@ -83,21 +82,9 @@ public class BookServiceTest {
 
     @Test
     void testBorrowNonExistingBook() {
-        PrintStream og = System.out;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-
-        System.setOut(new PrintStream(out));
-
-        try {
             bookService.borrowBook("Unknown Book");
-
-            String result = out.toString();
-
+            String result = outputStream.toString();
             assertTrue(result.contains("Book is Not Found"));
-
-        } finally {
-            System.setOut(og);
-        }
     }
 
     @Test
@@ -110,19 +97,26 @@ public class BookServiceTest {
 
    @Test
     void testDisplayAllBooks(){
-        PrintStream saveOG = System.out;
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(byteArrayOutputStream));
-        try
-        {
             bookService.addBook(1,book);
-            bookService.borrowBook(bookName);
-            bookService.returnBook(1);
-            String result = byteArrayOutputStream.toString();
-            assertEquals(Status.AVAILABLE,book.getStatus());
-        }finally {
-            System.setOut(saveOG);
-        }
+            bookService.displayAllBooks();
+            String result = outputStream.toString();
+            assertTrue(result.contains("Clean Code"));
+   }
+
+   @Test
+    void testDisplayBooksByName(){
+            bookService.addBook(1,book);
+            bookService.displayBooksByName(bookName);
+            String result = outputStream.toString();
+            assertTrue(result.contains("Clean Code"));
+   }
+
+   @Test
+    void testDisplayBookByCategory(){
+            bookService.addBook(1,book);
+            bookService.displayBooksByCategory(category);
+            String result = outputStream.toString();
+            assertTrue(result.contains("PROGRAMMING"));
    }
 
 
