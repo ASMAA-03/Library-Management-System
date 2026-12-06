@@ -100,4 +100,33 @@ public class BookServiceTest {
         }
     }
 
+    @Test
+    void testReturningBook(){
+      bookService.addBook(1,book);
+      bookService.borrowBook(bookName);
+      bookService.returnBook(1);
+      assertEquals(Status.AVAILABLE,book.getStatus());
+    }
+
+   @Test
+    void testDisplayAllBooks(){
+        PrintStream saveOG = System.out;
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(byteArrayOutputStream));
+        try
+        {
+            bookService.addBook(1,book);
+            bookService.borrowBook(bookName);
+            bookService.returnBook(1);
+            String result = byteArrayOutputStream.toString();
+            assertEquals(Status.AVAILABLE,book.getStatus());
+        }finally {
+            System.setOut(saveOG);
+        }
+   }
+
+
+
+
+
 }
