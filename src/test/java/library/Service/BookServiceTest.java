@@ -7,7 +7,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,11 +23,11 @@ public class BookServiceTest {
     Category category;
     PrintStream printStream ;
     ByteArrayOutputStream outputStream ;
-
+    ByteArrayInputStream inputStream;
+    InputStream stream;
 
     @BeforeEach
     void setUp() {
-        bookService = new BookService();
 
         bookName = "Clean Code";
         authorName = "Robert Martin";
@@ -35,11 +37,17 @@ public class BookServiceTest {
         printStream =System.out;
         outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
+
+        inputStream = new ByteArrayInputStream("1\nClean code updated\n".getBytes());
+        stream = System.in;
+        System.setIn(inputStream);
+        bookService = new BookService();
     }
 
     @AfterEach
     void restoreOutput() {
         System.setOut(printStream);
+        System.setIn(stream);
     }
 
 
@@ -119,8 +127,12 @@ public class BookServiceTest {
             assertTrue(result.contains("PROGRAMMING"));
    }
 
-
-
+   @Test
+    void testUpdate(){
+        bookService.addBook(1,book);
+        bookService.updateBookInfos(1);
+        assertEquals("Clean code updated",book.getBookName());
+   }
 
 
 }
