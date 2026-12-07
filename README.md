@@ -1,85 +1,69 @@
-# Library Management System (LMS)
+# Library Management System
 
-A console-based Library Management System built with Java and Object-Oriented Programming (OOP) principles. The application allows librarians to manage books and members, while members can browse the library, search for books, and borrow or return them.
+A **console-based Library Management System** developed using Java. The project allows librarians to manage books and members, while members can search for books and borrow or return them.
 
 ## Features
 
 ### Librarian
-- Add new books to the library.
-- Manage book information.
-- Register and manage library members.
-- View available books.
+- Add new books.
+- Remove books.
+- Search for books by ID and name.
+- Display all books.
+- Search and display books by category.
+- Update book information.
+- Add and remove library members.
+- Search for members.
 
 ### Member
-- Browse the library's books.
 - Search for books.
-- Check book availability.
-- Borrow available books.
+- Display available books.
+- Borrow books.
 - Return borrowed books.
 
-## Technologies & Concepts
+### Book Management
+- Automatically generate unique IDs for books.
+- Track book availability using `AVAILABLE` and `UNAVAILABLE` statuses.
+- Organize books using categories.
 
-- **Java 25** – Main programming language.
-- **Maven** – Dependency management and build automation.
-- **JUnit 5** – Unit testing framework.
-- **Object-Oriented Programming (OOP)** – Classes, objects, encapsulation, and relationships.
-- **Collections Framework** – Using HashMap to manage books and members.
-- **Enums** – Representing book categories and availability status.
+### Member Management
+- Automatically generate unique IDs for members.
+- Add, remove, and search for members.
 
 ## Project Structure
 
-```text
-LibraryManagementSystem/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   ├── Model/
-│   │   │   ├── Service/
-│   │   │   └── Main.java
-│   │   │
-│   │   └── resources/
-│   │
-│   └── test/
-│       ├── java/
-│       │   └── library/
-│       │       └── Service/
-│       │           ├── BookServiceTest.java
-│       │           └── MemberServiceTest.java
-│       └── resources/
-│
-├── pom.xml
-└── README.md
-```
+The project is organized into the following packages:
+
+- **Model:** Contains the main entities and enums, such as `Book`, `Member`, `Librarian`, `Category`, and `Status`.
+- **Service:** Contains the business logic for managing books and members.
+- **Menu:** Handles user interaction through the Librarian and Member menus.
+
+## Data Management
+
+- Uses `HashMap` to store books and members.
+- Uses shared `BookService` and `MemberService` instances across the Librarian and Member menus.
+- Ensures that changes made through one menu are reflected in the other menus during the application session.
 
 ## Testing
 
-JUnit 5 is used for unit testing the application's service classes.
+The project uses **JUnit 5** for unit testing.
 
-The project includes unit tests for:
+- `BookServiceTest` tests book management operations.
+- `MemberServiceTest` tests member management operations.
+- Tests cover adding, removing, searching, and displaying books and members.
+- Uses assertions to verify expected results.
+- Uses `ByteArrayOutputStream` and `PrintStream` to capture and test console output.
+- Uses `ByteArrayInputStream` to simulate user input during tests.
 
-- **BookService** – Testing book management operations.
-- **MemberService** – Testing member management operations.
+## How to Run
 
-Tests cover successful operations, invalid operations, and edge cases to verify the expected behavior of the application.
-
-Maven is used to manage testing dependencies and run the test suite.
-
-## Build & Run
-
-1. Clone the repository:
-
-```bash
-git clone <repository-url>
-```
-
+1. Clone the repository.
 2. Open the project in IntelliJ IDEA.
+3. Make sure Maven dependencies are installed.
+4. Run the `Library` main class.
 
-3. Load the Maven project and its dependencies.
+## Running Tests
 
-4. Run `Main.java` to start the application.
-
-5. To run the unit tests using Maven:
+Run the tests using Maven:
 
 ```bash
 mvn test
