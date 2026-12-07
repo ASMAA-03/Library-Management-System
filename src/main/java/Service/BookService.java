@@ -14,17 +14,18 @@ public class BookService {
     private String bookName;
     private String authorName;
     private Category category;
-
+    private int bookID=0;
     Book book =new Book(bookName,authorName,category);
 
     public BookService(){
 
     }
 
-    public void addBook(int id ,Book book){
-        bookHashMap.put(id,book);
+    public void addBook(Book book){
+        bookID++;
+        bookHashMap.put(bookID,book);
         book.setStatus(Status.AVAILABLE);
-        System.out.println("Added Successfully :" + bookHashMap.get(id).getBookName());
+        System.out.println("Added Successfully :" + bookHashMap.get(bookID).getBookName());
     }
 
     public void removeBook(int id){

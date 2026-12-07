@@ -9,8 +9,6 @@ import java.util.Scanner;
 public class LibrarianMenu {
 
     Scanner scan = new Scanner(System.in);
-    private int memberID =0;
-    private int bookID=0;
     boolean flag =true;
     private String memberName ="";
 
@@ -41,14 +39,13 @@ public class LibrarianMenu {
 
                     case 1: {
                         scan.nextLine();
-                        memberID++;
                         System.out.println("* Enter Member Name :");
                         try {
                             String name = scan.nextLine();
                             if (name.matches("[a-zA-Z ]+")) {
-                                Member member = new Member(memberName, memberID);
+                                Member member = new Member(memberName);
                                 member.setMemberName(name);
-                                memberService.addNewMember(memberID, member);
+                                memberService.addNewMember( member);
 
                             } else {
                                 System.out.println("Invalid input");
@@ -57,8 +54,6 @@ public class LibrarianMenu {
                             System.out.println("Invalid input special character Not Allowed");
 
                         }
-
-
                         break;
                     }
                     case 2: {
@@ -79,8 +74,7 @@ public class LibrarianMenu {
                         try {
                             String category = scan.nextLine().toUpperCase();
                             book.setCategory(Category.valueOf(category));
-                            bookID++;
-                            bookService.addBook(bookID, book);
+                            bookService.addBook( book);
                         } catch (IllegalArgumentException e) {
                             System.out.println("OKTOB MNE7777");
                         }
@@ -113,28 +107,26 @@ public class LibrarianMenu {
                     case 8:
                         bookService.displayAllBooks();
                         break;
+
                     case 9: {
-                        break;
-                    }
-                    case 10: {
                         System.out.println("Enter Member ID");
                         int searchMemberID = scan.nextInt();
                         memberService.searchByID(searchMemberID);
                         break;
                     }
-                    case 11: {
+                    case 10: {
                         System.out.println("Enter Book ID");
                         int searchBookID = scan.nextInt();
                         bookService.searchBookByID(searchBookID);
                         break;
                     }
-                    case 12:
+                    case 11:
                         scan.nextLine();
                         System.out.println("******GoodBye******");
                         flag = false;
                         break;
                     case 5: {
-                        new Member();
+                        new MemberMenu(bookService,memberService);
                         break;
                     }
                 }

@@ -8,6 +8,7 @@ import java.util.Map;
 public class MemberService {
 
     HashMap<Integer,Member> memberHashMap = new HashMap<>();
+    private int memberID =0;
 
     public MemberService(){
 
@@ -16,12 +17,10 @@ public class MemberService {
 
     }
 
-
-
-
-    public void addNewMember(int id, Member member){
-        memberHashMap.put(id,member);
-        System.out.println(memberHashMap.get(id).getMemberName()+"  Added Successfully ");
+    public void addNewMember(Member member){
+        memberID++;
+        memberHashMap.put(memberID,member);
+        System.out.println(memberHashMap.get(memberID).getMemberName()+"  Added Successfully ");
     }
 
     public void removeMember(int id){

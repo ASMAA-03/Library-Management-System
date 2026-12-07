@@ -2,16 +2,9 @@ package Model;
 import Service.BookService;
 import Service.MemberService;
 
-import java.util.InputMismatchException;
-import java.util.Scanner;
-
 public class Librarian {
-   BookService bookService =new BookService();
-   MemberService memberService = new MemberService();
 
-
-      Librarian(){
+      Librarian(BookService bookService,MemberService memberService){
            new LibrarianMenu(bookService,memberService);
-
       }
 }

@@ -8,16 +8,13 @@ public class Member {
 
     private String memberName;
     private int id;
-    BookService bookService = new BookService();
-    MemberService memberService = new MemberService();
 
-    public Member(){
+    public Member(BookService bookService,MemberService memberService){
        new MemberMenu(bookService,memberService);
     }
 
-    public Member(String memberName , int id){
+    public Member(String memberName ){
         this.memberName =memberName;
-        this.id = id;
     }
 
      public String getMemberName(){

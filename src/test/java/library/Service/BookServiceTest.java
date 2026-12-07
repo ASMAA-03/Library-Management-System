@@ -52,7 +52,7 @@ public class BookServiceTest {
 
     @Test
     void testAddBook() {
-        bookService.addBook(1, book);
+        bookService.addBook(book);
         assertEquals(Status.AVAILABLE, book.getStatus());
         assertNotNull(bookService.searchBookByID(1));
     }
@@ -61,14 +61,14 @@ public class BookServiceTest {
     void testSearchBookByID() {
         int firstBookID = 1;
         int secBookID = 2;
-        bookService.addBook(firstBookID, book);
+        bookService.addBook(book);
         assertEquals(book, bookService.searchBookByID(firstBookID));
         assertNull(bookService.searchBookByID(secBookID));
     }
 
     @Test
     void testRemoveBook() {
-        bookService.addBook(1, book);
+        bookService.addBook(book);
         bookService.removeBook(1);
         assertNull(bookService.searchBookByID(1));
         int nonExistingID =2;
@@ -79,7 +79,7 @@ public class BookServiceTest {
 
     @Test
     void testBorrowBook(){
-        bookService.addBook(1,book);
+        bookService.addBook(book);
         bookService.borrowBook(bookName);
         assertEquals(Status.UNAVAILABLE, book.getStatus());
     }
@@ -93,7 +93,7 @@ public class BookServiceTest {
 
     @Test
     void testReturningBook(){
-      bookService.addBook(1,book);
+      bookService.addBook(book);
       bookService.borrowBook(bookName);
       bookService.returnBook(1);
       assertEquals(Status.AVAILABLE,book.getStatus());
@@ -101,7 +101,7 @@ public class BookServiceTest {
 
    @Test
     void testDisplayAllBooks(){
-            bookService.addBook(1,book);
+            bookService.addBook(book);
             bookService.displayAllBooks();
             String result = outputStream.toString();
             assertTrue(result.contains("Clean Code"));
@@ -109,7 +109,7 @@ public class BookServiceTest {
 
    @Test
     void testDisplayBooksByName(){
-            bookService.addBook(1,book);
+            bookService.addBook(book);
             bookService.displayBooksByName(bookName);
             String result = outputStream.toString();
             assertTrue(result.contains("Clean Code"));
@@ -117,7 +117,7 @@ public class BookServiceTest {
 
    @Test
     void testDisplayBookByCategory(){
-            bookService.addBook(1,book);
+            bookService.addBook(book);
             bookService.displayBooksByCategory(category);
             String result = outputStream.toString();
             assertTrue(result.contains("PROGRAMMING"));
@@ -128,7 +128,7 @@ public class BookServiceTest {
        inputStream = new ByteArrayInputStream("1\nClean code updated\n".getBytes());
        System.setIn(inputStream);
        bookService = new BookService();
-       bookService.addBook(1,book);
+       bookService.addBook(book);
         bookService.updateBookInfos(1);
         assertEquals("Clean code updated",book.getBookName());
    }
@@ -139,7 +139,7 @@ public class BookServiceTest {
        System.setIn(inputStream);
        bookService = new BookService();
 
-       bookService.addBook(1,book);
+       bookService.addBook(book);
         bookService.updateBookInfos(1);
 
         assertEquals(Category.FICTION , book.getCategory());
@@ -151,7 +151,7 @@ public class BookServiceTest {
         inputStream = new ByteArrayInputStream("3\nKafka\n".getBytes());
         System.setIn(inputStream);
         bookService = new BookService();
-        bookService.addBook(1,book);
+        bookService.addBook(book);
         bookService.updateBookInfos(1);
         assertEquals("Kafka" , book.getAuthorName());
 }

@@ -18,7 +18,7 @@ public class MemberServiceTest {
 
     @BeforeEach
     void setUp(){
-        member = new Member("Asma",1);
+        member = new Member("Asma");
         memberService =new MemberService();
         outputStream = new ByteArrayOutputStream();
         printStream = System.out;
@@ -31,14 +31,14 @@ public class MemberServiceTest {
 
     @Test
     void testAddMember(){
-        memberService.addNewMember(1,member);
+        memberService.addNewMember(member);
         assertNotNull(memberService.searchByID(1));
     }
 
 
     @Test
     void testRemoveMember(){
-        memberService.addNewMember(1,member);
+        memberService.addNewMember(member);
         memberService.removeMember(1);
         assertNull(memberService.searchByID(1));
     }
@@ -51,7 +51,7 @@ public class MemberServiceTest {
 
     @Test
     void testDisplayMembers(){
-        memberService.addNewMember(1,member);
+        memberService.addNewMember(member);
         memberService.displayAllMember();
         String result = outputStream.toString();
         assertTrue(result.contains("Asma"));
@@ -66,7 +66,7 @@ public class MemberServiceTest {
 
     @Test
     void testSearchExistingMember(){
-        memberService.addNewMember(1,member);
+        memberService.addNewMember(member);
         assertEquals("Asma" ,memberService.searchByID(1).getMemberName());
     }
 
@@ -77,17 +77,17 @@ public class MemberServiceTest {
 
     @Test
     void testAddMultipleMembers(){
-        memberService.addNewMember(1,member);
-        Member member2 = new Member("Kafka",2);
-        memberService.addNewMember(2,member2);
+        memberService.addNewMember(member);
+        Member member2 = new Member("Kafka");
+        memberService.addNewMember(member2);
         assertEquals("Asma" ,memberService.searchByID(1).getMemberName());
         assertEquals("Kafka",memberService.searchByID(2).getMemberName());
     }
     @Test
     void testRemoveOneMember(){
-        memberService.addNewMember(1,member);
-        Member member2 = new Member("Kafka",2);
-        memberService.addNewMember(2,member2);
+        memberService.addNewMember(member);
+        Member member2 = new Member("Kafka");
+        memberService.addNewMember(member2);
         memberService.removeMember(1);
         assertEquals("Kafka",memberService.searchByID(2).getMemberName());
         assertNull(memberService.searchByID(1));

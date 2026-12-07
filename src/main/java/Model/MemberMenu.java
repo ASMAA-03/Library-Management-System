@@ -6,8 +6,7 @@ import Service.MemberService;
 import java.util.Scanner;
 
 public class MemberMenu {
-    MemberService memberService = new MemberService();
-    BookService bookService = new BookService();
+
     boolean flag =true;
     Scanner scan = new Scanner(System.in);
 
@@ -71,7 +70,7 @@ public class MemberMenu {
                        break;
                    }
                    case 7 :{
-                       new Librarian();
+                       new LibrarianMenu(bookService,memberService);
                        break;
                    }
                    case 8: {
