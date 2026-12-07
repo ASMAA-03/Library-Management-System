@@ -1,15 +1,10 @@
 package Model;
 
-import Service.BookService;
-import Service.MemberService;
-
 import java.util.Scanner;
 
 public class Library {
 
     Scanner scan = new Scanner(System.in);
-    BookService bookService = new BookService();
-    MemberService memberService = new MemberService();
 
     public Library(){
 
@@ -25,10 +20,10 @@ public class Library {
         int choice = scan.nextInt();
 
          if(choice == 1){
-             Librarian librarian = new Librarian(bookService,memberService);
+             Librarian librarian = new Librarian();
 
          }else if(choice == 2){
-             Member member =new Member(bookService,memberService);
+             Member member =new Member();
 
          }else{
              System.out.println("chose number 1 OR 2");
