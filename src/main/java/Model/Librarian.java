@@ -6,12 +6,9 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Librarian {
-    //every member should take just one book
-
     Scanner scan = new Scanner(System.in);
     private int memberID =0;
     private int bookID=0;
-    MemberService memberService =new MemberService();
     boolean flag =true;
     private String memberName ="";
 
@@ -21,7 +18,7 @@ public class Librarian {
     Category category ;
 
 
-      Librarian(BookService bookService){
+      Librarian(BookService bookService ,MemberService memberService){
 
           while(flag) {
               System.out.println("\n* What kind of main.Service u Want :\n" +
@@ -137,7 +134,7 @@ public class Librarian {
                        flag = false;
                        break;
                    case 5: {
-                       new Member(bookService);
+                       new Member(bookService,memberService);
                        break;
                    }
                }

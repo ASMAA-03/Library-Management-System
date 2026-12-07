@@ -12,9 +12,8 @@ public class Member {
     private int id;
     Scanner scan = new Scanner(System.in);
    private boolean flag =true ;
-   MemberService memberService = new MemberService();
 
-    public Member(BookService bookService){
+    public Member(BookService bookService ,MemberService memberService){
         while(flag){
             System.out.println("\n* What kind of main.Service u Want :\n" +
                     "1- search for books by ID: \n" +
@@ -75,7 +74,7 @@ public class Member {
                     break;
                 }
                 case 7 :{
-                    new Librarian(bookService);
+                    new Librarian(bookService,memberService);
                     break;
                 }
                 case 8: {
