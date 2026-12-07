@@ -5,6 +5,7 @@ public class Book {
     String  bookName;
     private Category category;
     private Status status;
+    private int borrowedByMemberID;
 
     public Book(String bookName ,String authorName,Category category){
         this.bookName =bookName;
@@ -42,5 +43,13 @@ public class Book {
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public int getBorrowedByMemberID() {
+        return borrowedByMemberID;
+    }
+
+    public void setBorrowedByMemberID(int borrowedByMemberID) {
+        this.borrowedByMemberID = borrowedByMemberID;
     }
 }

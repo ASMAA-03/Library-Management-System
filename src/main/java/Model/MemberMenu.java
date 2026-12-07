@@ -59,14 +59,18 @@ public class MemberMenu {
                        scan.nextLine();
                        System.out.println("Write the book name u want to borrow :");
                        String bookName = scan.nextLine();
-                       bookService.borrowBook(bookName);
+                       System.out.println("Write the Member ID :");
+                       int memberID = scan.nextInt();
+                       bookService.borrowBook(bookName ,memberService,memberID);
                        break;
                    }
                    case 6 : {
                        scan.nextLine();
                        System.out.println("Write the book ID");
                        int bookID = scan.nextInt();
-                       bookService.returnBook(bookID);
+                       System.out.println("Write the member ID");
+                       int memberID = scan.nextInt();
+                       bookService.returnBook(bookID,memberID,memberService);
                        break;
                    }
                    case 7 :{

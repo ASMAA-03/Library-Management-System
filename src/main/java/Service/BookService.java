@@ -131,41 +131,45 @@ public class BookService {
     }
 
 
-    public void borrowBook(String bookName){
-        boolean found = false;
-      for(Book book : bookHashMap.values()){
-          Status st = book.getStatus();
-          if(book.getBookName().equals(bookName) ){
-              found = true;
-              if (st == Status.AVAILABLE){
-                  System.out.println("Book is FOUND and AVAILABLE");
-                  book.setStatus(Status.UNAVAILABLE);
-              }else{
-                  System.out.println("Book is Already Borrowed ");
-              }
-          }
-      }
-      if(!found){
-          System.out.println("Book is Not Found ");
-      }
+    public void borrowBook(String bookName, MemberService memberService, int memberID) {
+
+        if (!memberService.memberHashMap.containsKey(memberID)) {
+            System.out.println("Member Not Found");
+            return;
         }
+        for (Book book : bookHashMap.values()) {
+            if (book.getBookName().equals(bookName)) {
+                if (book.getStatus() == Status.AVAILABLE) {
+                    book.setStatus(Status.UNAVAILABLE);
+                    book.setBorrowedByMemberID(memberID);
+                    System.out.println("Book Borrowed Successfully");
+                } else {
+                    System.out.println("Book is Already Borrowed");
+                }
+                return;
+            }
+        }
+        System.out.println("Book Not Found");
+    }
 
 
-    public void returnBook(int bookID) {
-
+    public void returnBook(int bookID ,int memberID ,MemberService memberService) {
+        if(!memberService.memberHashMap.containsKey(memberID)){
+            System.out.println("Member Not Found");
+            return;
+        }
         if (bookHashMap.containsKey(bookID)) {
-
             Book book = bookHashMap.get(bookID);
-
             Status st = book.getStatus();
+            int borrowBookID=  book.getBorrowedByMemberID() ;
 
-            if (st == Status.UNAVAILABLE) {
+            if (memberID == borrowBookID) {
                 book.setStatus(Status.AVAILABLE);
+                book.setBorrowedByMemberID(0);
                 System.out.println("Book Returned Successfully");
             } else {
                 System.out.println("Book is Already Available!");
             }
-
         } else {
             System.out.println("Book Not Found");
         }
