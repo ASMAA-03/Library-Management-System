@@ -21,7 +21,7 @@ A console-based Library Management System built with Java and Object-Oriented Pr
 
 - **Java 25** – Main programming language.
 - **Maven** – Dependency management and build automation.
-- **JUnit 5** – Configured for unit testing.
+- **JUnit 5** – Unit testing framework.
 - **Object-Oriented Programming (OOP)** – Classes, objects, encapsulation, and relationships.
 - **Collections Framework** – Using HashMap to manage books and members.
 - **Enums** – Representing book categories and availability status.
@@ -42,6 +42,10 @@ LibraryManagementSystem/
 │   │
 │   └── test/
 │       ├── java/
+│       │   └── library/
+│       │       └── Service/
+│       │           ├── BookServiceTest.java
+│       │           └── MemberServiceTest.java
 │       └── resources/
 │
 ├── pom.xml
@@ -50,9 +54,16 @@ LibraryManagementSystem/
 
 ## Testing
 
-JUnit 5 has been added to the project through Maven.
+JUnit 5 is used for unit testing the application's service classes.
 
-Unit tests will be implemented to verify the behavior of the application's classes and methods.
+The project includes unit tests for:
+
+- **BookService** – Testing book management operations.
+- **MemberService** – Testing member management operations.
+
+Tests cover successful operations, invalid operations, and edge cases to verify the expected behavior of the application.
+
+Maven is used to manage testing dependencies and run the test suite.
 
 ## Build & Run
 
@@ -67,3 +78,9 @@ git clone <repository-url>
 3. Load the Maven project and its dependencies.
 
 4. Run `Main.java` to start the application.
+
+5. To run the unit tests using Maven:
+
+```bash
+mvn test
+```
