@@ -1,15 +1,11 @@
 package Model;
-//exception handling if user did not enter his name , last name , or enter special char instead or even numbers
-
-import Service.BookService;
-import Service.MemberService;
 
 public class Member {
 
     private String memberName;
     private int id;
 
-    public Member(BookService bookService,MemberService memberService){
+    public Member(){
     }
 
     public Member(String memberName ){
