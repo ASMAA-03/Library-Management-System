@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class MemberMenu {
 
-    boolean flag =true;
+    private boolean flag =true;
     Scanner scan = new Scanner(System.in);
 
     public MemberMenu(BookService bookService,MemberService memberService){

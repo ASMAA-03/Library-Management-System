@@ -10,7 +10,6 @@ public class Member {
     private int id;
 
     public Member(BookService bookService,MemberService memberService){
-       new MemberMenu(bookService,memberService);
     }
 
     public Member(String memberName ){

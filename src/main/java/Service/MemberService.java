@@ -19,6 +19,7 @@ public class MemberService {
 
     public void addNewMember(Member member){
         memberID++;
+        member.setId(memberID);
         memberHashMap.put(memberID,member);
         System.out.println(memberHashMap.get(memberID).getMemberName()+"  Added Successfully ");
     }

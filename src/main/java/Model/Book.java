@@ -1,11 +1,12 @@
 package Model;
 
 public class Book {
-    String  authorName;
-    String  bookName;
+   private String  authorName;
+    private String  bookName;
     private Category category;
     private Status status;
     private int borrowedByMemberID;
+    private int bookID;
 
     public Book(String bookName ,String authorName,Category category){
         this.bookName =bookName;
@@ -51,5 +52,13 @@ public class Book {
 
     public void setBorrowedByMemberID(int borrowedByMemberID) {
         this.borrowedByMemberID = borrowedByMemberID;
+    }
+
+    public int getBookID() {
+        return bookID;
+    }
+
+    public void setBookID(int bookID) {
+        this.bookID = bookID;
     }
 }

@@ -9,13 +9,13 @@ import java.util.Scanner;
 public class LibrarianMenu {
 
     Scanner scan = new Scanner(System.in);
-    boolean flag =true;
+    private boolean flag =true;
     private String memberName ="";
 
     private String bookName ="";
     private String authorName ="";
 
-    Category category ;
+    private Category category ;
 
     public LibrarianMenu(BookService bookService, MemberService memberService){
         while(flag) {
@@ -28,9 +28,9 @@ public class LibrarianMenu {
                     "6- update book info \n" +
                     "7- List All the Member\n" +
                     "8- List All the Book\n" +
-                    "10- search on Member by Enter ID\n" +
-                    "11- search on book by Enter ID \n"+
-                    "12- Exit\n"
+                    "9- search on Member by Enter ID\n" +
+                    "10- search on book by Enter ID \n"+
+                    "11- Exit\n"
             );
             try{
                 int choice = scan.nextInt();

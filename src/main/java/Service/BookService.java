@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class BookService {
 
-    HashMap<Integer,Book> bookHashMap =new HashMap<>();
+  private   HashMap<Integer,Book> bookHashMap =new HashMap<>();
     Scanner scanner =new Scanner(System.in);
     private String bookName;
     private String authorName;
@@ -23,8 +23,9 @@ public class BookService {
 
     public void addBook(Book book){
         bookID++;
-        bookHashMap.put(bookID,book);
+        book.setBookID(bookID);
         book.setStatus(Status.AVAILABLE);
+        bookHashMap.put(bookID,book);
         System.out.println("Added Successfully :" + bookHashMap.get(bookID).getBookName());
     }
 
@@ -54,22 +55,28 @@ public class BookService {
     }
 
     public void displayBooksByCategory(Category category){
+        boolean found = false;
         for (Book book : bookHashMap.values()){
             if(book.getCategory() == category){
+                found = true;
                 System.out.println(category+" :"+ book.getBookName() + " " + book.getCategory() + " " + book.getAuthorName() + " "+ book.getStatus());
-            }else{
-                System.out.println(" does NOT exist");
             }
+        }
+        if(!found){
+            System.out.println("Book Not Found");
         }
 
     }
     public void displayBooksByName(String bookName){
+        boolean found = false;
         for (Book book : bookHashMap.values()){
             if(book.getBookName().toLowerCase().equals(bookName)){
+                found =true;
                 System.out.println(bookName + " Exist ");
-            }else {
-                System.out.println(" does NOT exist");
             }
+        }
+        if(!found){
+            System.out.println("Book Does not Exist");
         }
     }
 
