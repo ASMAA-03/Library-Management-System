@@ -160,10 +160,13 @@ public class BookService {
         }
         if (bookHashMap.containsKey(bookID)) {
             Book book = bookHashMap.get(bookID);
+            if (memberID != book.getBorrowedByMemberID()) {
+                System.out.println("You are not authorized to return this book");
+                return;
+            }
             Status st = book.getStatus();
-            int borrowBookID=  book.getBorrowedByMemberID() ;
 
-            if (memberID == borrowBookID) {
+            if (st == Status.UNAVAILABLE) {
                 book.setStatus(Status.AVAILABLE);
                 book.setBorrowedByMemberID(0);
                 System.out.println("Book Returned Successfully");
