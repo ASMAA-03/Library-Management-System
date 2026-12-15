@@ -1,8 +1,10 @@
 package library.Service;
 import Model.Book;
 import Model.Category;
+import Model.Member;
 import Model.Status;
 import Service.BookService;
+import Service.MemberService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,11 +27,14 @@ public class BookServiceTest {
     ByteArrayOutputStream outputStream ;
     ByteArrayInputStream inputStream;
     InputStream stream;
+    MemberService memberService;
+    int memberID ;
+    Member member;
 
     @BeforeEach
     void setUp() {
 
-        bookName = "Clean Code";
+        bookName = "Clean Code ";
         authorName = "Robert Martin";
         category = Category.PROGRAMMING;
 
@@ -40,6 +45,9 @@ public class BookServiceTest {
 
         stream = System.in;
         bookService = new BookService();
+        memberService = new MemberService();
+        memberID =1;
+        member = new Member();
     }
 
     @AfterEach
@@ -80,22 +88,25 @@ public class BookServiceTest {
     @Test
     void testBorrowBook(){
         bookService.addBook(book);
-    //    bookService.borrowBook(bookName ,m);
+        memberService.addNewMember(member);
+       bookService.borrowBook(bookName ,memberService,memberID);
         assertEquals(Status.UNAVAILABLE, book.getStatus());
     }
 
     @Test
     void testBorrowNonExistingBook() {
-        //    bookService.borrowBook("White nights",1);
+        memberService.addNewMember(member);
+          bookService.borrowBook("White nights",memberService,memberID);
             String result = outputStream.toString();
-            assertTrue(result.contains("Book is Not Found"));
+            assertTrue(result.contains("Book Not Found"));
     }
 
     @Test
     void testReturningBook(){
       bookService.addBook(book);
-   //   bookService.borrowBook(bookName,1);
-   //   bookService.returnBook(1);
+      memberService.addNewMember(member);
+      bookService.borrowBook(bookName,memberService,memberID);
+      bookService.returnBook(1,memberID,memberService);
       assertEquals(Status.AVAILABLE,book.getStatus());
     }
 
