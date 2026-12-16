@@ -63,10 +63,19 @@ public class LibrarianMenu {
                         Book book =new Book(bookName ,authorName ,category);
                         book.setBookName(name);
 
-                        System.out.println("Enter Author Name :");
-                        String bookName = scan.nextLine();
-                        book.setAuthorName(bookName);
-
+                        boolean condition = true;
+                        while(condition) {
+                            System.out.println("Enter Author Name :");
+                            String authorName = scan.nextLine();
+                        if (authorName.matches("[a-zA-Z ]+")) {
+                            book.setAuthorName(authorName);
+                            condition=false;
+                        } else {
+                            System.out.println("Invalid name");
+                        }
+                        }
+                        boolean star = true;
+                        while(star){
                         System.out.println("Enter Category :");
                         for (Category categoryName : Category.values()) {
                             System.out.println(categoryName);
@@ -75,8 +84,10 @@ public class LibrarianMenu {
                             String category = scan.nextLine().toUpperCase();
                             book.setCategory(Category.valueOf(category));
                             bookService.addBook( book);
+                            star = false;
                         } catch (IllegalArgumentException e) {
                             System.out.println("OKTOB MNE7777");
+                        }
                         }
                         break;
                     }
@@ -94,7 +105,7 @@ public class LibrarianMenu {
                     }
 
                     case 6: {
-                        System.out.println();
+                        scan.nextLine();
                         System.out.println("Id book to update");
                         int updateId = scan.nextInt();
                         bookService.updateBookInfos(updateId);

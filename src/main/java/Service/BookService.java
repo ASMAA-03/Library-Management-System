@@ -4,6 +4,7 @@ import Model.Category;
 import Model.Status;
 
 import java.util.HashMap;
+import java.util.InputMismatchException;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -88,45 +89,66 @@ public class BookService {
                     "3- Author Name");
             try {
                 int choice = scanner.nextInt();
+                boolean condition = true;
 
                 switch (choice) {
                     case 1: {
                         scanner.nextLine();
-                        System.out.println("Write the new Name :");
-                        String nameOfBook = scanner.nextLine();
-
-                        book = bookHashMap.get(id);
-                        book.setBookName(nameOfBook);
-                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
+                         while(condition) {
+                            System.out.println("Write the new Name :");
+                            String nameOfBook = scanner.nextLine();
+                              if(nameOfBook.matches("[a-zA-Z ]+")) {
+                                  book = bookHashMap.get(id);
+                                  book.setBookName(nameOfBook);
+                                  System.out.println("Successfully Changed :" + book.getBookName() + " " + book.getAuthorName() + " " + book.getCategory());
+                                  condition = false;
+                              }else{
+                                  System.out.println("Invalid input ");
+                              }
+                        }
                         break;
                     }
                     case 2: {
-                        scanner.nextLine();
+                       scanner.nextLine();
+                         while (condition) {
+                             System.out.println("Write the new Category :\n" +
+                                     "    PROGRAMMING,\n" +
+                                     "    SCIENCE,\n" +
+                                     "    HISTORY,\n" +
+                                     "    FICTION,\n" +
+                                     "    ROMANCE,\n" +
+                                     "    PSYCHOLOGY,\n" +
+                                     "    PHILOSOPHY");
+                             try{
+                             String newCategory = scanner.nextLine().toUpperCase();
 
-                        System.out.println("Write the new Category :\n" +
-                                "    PROGRAMMING,\n" +
-                                "    SCIENCE,\n" +
-                                "    HISTORY,\n" +
-                                "    FICTION,\n" +
-                                "    ROMANCE,\n" +
-                                "    PSYCHOLOGY,\n" +
-                                "    PHILOSOPHY");
-
-                        String newCategory = scanner.nextLine();
-                        book = bookHashMap.get(id);
-                        book.setCategory(Category.valueOf(newCategory));
-                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
+                             book = bookHashMap.get(id);
+                             book.setCategory(Category.valueOf(newCategory));
+                             System.out.println("Successfully Changed :" + book.getBookName() + " " + book.getAuthorName() + " " + book.getCategory());
+                             condition = false ;
+                         }catch (IllegalArgumentException e){
+                                 System.out.println("ma katabet category name mne77");
+                             }
+                         }
                         break;
                     }
                     case 3: {
                         scanner.nextLine();
-
-                        System.out.println("Write the new Author Name :");
-                        String newAuthorName = scanner.nextLine();
-                        book = bookHashMap.get(id);
-                        book.setAuthorName(newAuthorName);
-                        System.out.println("Successfully Changed :" + book.getBookName() + " " +book.getAuthorName() +" " + book.getCategory());
-                        break;
+                       while(condition) {
+                           System.out.println("Write the new Author Name :");
+                           String newAuthorName = scanner.nextLine();
+                           try {
+                               if(newAuthorName.matches("[a-zA-Z ]+")) {
+                                   book = bookHashMap.get(id);
+                                   book.setAuthorName(newAuthorName);
+                                   System.out.println("Successfully Changed :" + book.getBookName() + " " + book.getAuthorName() + " " + book.getCategory());
+                                   condition = false;
+                               }
+                           } catch (InputMismatchException e) {
+                               System.out.println("ma katabet esm al author menehhh");
+                           }
+                       }
+                         break;
                     }
                 }}catch (IllegalArgumentException e){
                 System.out.println("Just Numbers Allowd");
