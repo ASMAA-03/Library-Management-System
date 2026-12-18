@@ -33,3 +33,14 @@ bin/
 
 ### Mavean ###
 target/
+
+### Secrets & Local Configuration ###
+.env
+.env.*
+!.env.example
+
+database.properties
+application-local.properties
+
+### OS ###
+Thumbs.db
