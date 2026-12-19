@@ -3,6 +3,7 @@ package Model;
 import Service.BookService;
 import Service.MemberService;
 
+import java.sql.SQLException;
 import java.util.Scanner;
 
 public class MemberMenu {
@@ -10,7 +11,7 @@ public class MemberMenu {
     private boolean flag =true;
     Scanner scan = new Scanner(System.in);
 
-    public MemberMenu(BookService bookService,MemberService memberService){
+    public MemberMenu(BookService bookService,MemberService memberService) throws SQLException {
          while(flag){
              System.out.println("\n* What kind of Service u Want :\n" +
                             "1- search for books by ID: \n" +
@@ -61,7 +62,7 @@ public class MemberMenu {
                        String bookName = scan.nextLine();
                        System.out.println("Write the Member ID :");
                        int memberID = scan.nextInt();
-                       bookService.borrowBook(bookName ,memberService,memberID);
+                       bookService.borrowBook(bookName ,memberID);
                        break;
                    }
                    case 6 : {
@@ -70,7 +71,7 @@ public class MemberMenu {
                        int bookID = scan.nextInt();
                        System.out.println("Write the member ID");
                        int memberID = scan.nextInt();
-                       bookService.returnBook(bookID,memberID,memberService);
+                       bookService.returnBook(bookID,memberID);
                        break;
                    }
                    case 7 :{

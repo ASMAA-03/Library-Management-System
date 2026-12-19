@@ -1,6 +1,5 @@
 package Model;
 
-import DAO.MemberDAO;
 import Service.BookService;
 import Service.MemberService;
 
@@ -21,7 +20,7 @@ public class LibrarianMenu {
 
     public LibrarianMenu(BookService bookService, MemberService memberService){
         while(flag) {
-            System.out.println("\n* What kind of main.Service u Want :\n" +
+            System.out.println("\n* What kind of Service u Want :\n" +
                     "1- register new member\n" +
                     "2- insert new book \n" +
                     "3- remove member\n" +
@@ -46,9 +45,6 @@ public class LibrarianMenu {
                             String name = scan.nextLine();
                             if (name.matches("[a-zA-Z ]+")) {
                                Member member = new Member(memberName);
-
-
-
                                 member.setMemberName(name);
                                 memberService.addNewMember( member);
 

@@ -3,6 +3,7 @@ package Model;
 import Service.BookService;
 import Service.MemberService;
 
+import java.sql.SQLException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -37,8 +38,10 @@ public class Library {
         } catch (InputMismatchException e) {
             System.out.println("Invalid input chose number 1 OR 2");
             scan.nextLine();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-    }}
+     }}
 
 
 }

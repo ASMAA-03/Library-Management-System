@@ -4,42 +4,38 @@ import DAO.MemberDAO;
 import Model.Member;
 
 import java.sql.SQLException;
-import java.util.HashMap;
 import java.util.List;
 
 public class MemberService {
 
-    HashMap<Integer,Member> memberHashMap = new HashMap<>();
-    private int memberID =0;
     private MemberDAO memberDAO = new MemberDAO();
 
-    public MemberService(){
+
+    public MemberService() {
 
     }
-    public MemberService(BookService bookService){
+
+    public MemberService(BookService bookService) {
 
     }
 
     public void addNewMember(Member member) throws SQLException {
-        memberID++;
-        member.setId(memberID);
-        memberHashMap.put(memberID,member);
         memberDAO.addMember(member);
-        System.out.println(memberHashMap.get(memberID).getMemberName()+"  Added Successfully ");
+        System.out.println(member.getMemberName() + "  Added Successfully ");
     }
 
     public void removeMember(int id) throws SQLException {
-        if(memberHashMap.containsKey(id)){
-            memberHashMap.remove(id);
+        Member member = memberDAO.searchMember(id);
+        if (member != null) {
             memberDAO.removeMember(id);
             System.out.println("DELETED successfully");
-        }else {
+        } else {
             System.out.println("Member Does NOT EXIST");
         }
 
     }
+
     public void displayAllMember() throws SQLException {
-        //i did remove list the members from the hashmap
         List<Member> members = memberDAO.displayAllMembers();
         System.out.println("Members found: " + members.size());
 
@@ -49,15 +45,15 @@ public class MemberService {
     }
 
     public Member searchByID(int id) throws SQLException {
-        if(memberHashMap.containsKey(id)){
-            System.out.println(memberHashMap.get(id).getMemberName());
+        Member memberList = memberDAO.searchMember(id);
+
+        if (memberList != null) {
+            System.out.println(memberList.getMemberName());
             memberDAO.searchMember(id);
-            return memberHashMap.get(id);
-        }else{
+            return memberList;
+        } else {
             System.out.println("Does NOT Exist");
             return null;
         }
     }
-
-
 }

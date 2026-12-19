@@ -60,14 +60,14 @@ public class BookServiceTest {
 
 
     @Test
-    void testAddBook() {
+    void testAddBook() throws SQLException {
         bookService.addBook(book);
         assertEquals(Status.AVAILABLE, book.getStatus());
         assertNotNull(bookService.searchBookByID(1));
     }
 
     @Test
-    void testSearchBookByID() {
+    void testSearchBookByID() throws SQLException {
         int firstBookID = 1;
         int secBookID = 2;
         bookService.addBook(book);
@@ -76,7 +76,7 @@ public class BookServiceTest {
     }
 
     @Test
-    void testRemoveBook() {
+    void testRemoveBook() throws SQLException {
         bookService.addBook(book);
         bookService.removeBook(1);
         assertNull(bookService.searchBookByID(1));
@@ -90,14 +90,14 @@ public class BookServiceTest {
     void testBorrowBook() throws SQLException {
         bookService.addBook(book);
         memberService.addNewMember(member);
-       bookService.borrowBook(bookName ,memberService,memberID);
+       bookService.borrowBook(bookName ,memberID);
         assertEquals(Status.UNAVAILABLE, book.getStatus());
     }
 
     @Test
     void testBorrowNonExistingBook() throws SQLException {
         memberService.addNewMember(member);
-          bookService.borrowBook("White nights",memberService,memberID);
+          bookService.borrowBook("White nights",memberID);
             String result = outputStream.toString();
             assertTrue(result.contains("Book Not Found"));
     }
@@ -106,13 +106,13 @@ public class BookServiceTest {
     void testReturningBook() throws SQLException {
       bookService.addBook(book);
       memberService.addNewMember(member);
-      bookService.borrowBook(bookName,memberService,memberID);
-      bookService.returnBook(1,memberID,memberService);
+      bookService.borrowBook(bookName,memberID);
+      bookService.returnBook(1,memberID);
       assertEquals(Status.AVAILABLE,book.getStatus());
     }
 
    @Test
-    void testDisplayAllBooks(){
+    void testDisplayAllBooks() throws SQLException {
             bookService.addBook(book);
             bookService.displayAllBooks();
             String result = outputStream.toString();
@@ -120,7 +120,7 @@ public class BookServiceTest {
    }
 
    @Test
-    void testDisplayBooksByName(){
+    void testDisplayBooksByName() throws SQLException {
             bookService.addBook(book);
             bookService.displayBooksByName(bookName);
             String result = outputStream.toString();
@@ -128,7 +128,7 @@ public class BookServiceTest {
    }
 
    @Test
-    void testDisplayBookByCategory(){
+    void testDisplayBookByCategory() throws SQLException {
             bookService.addBook(book);
             bookService.displayBooksByCategory(category);
             String result = outputStream.toString();
@@ -136,7 +136,7 @@ public class BookServiceTest {
    }
 
    @Test
-    void testUpdate(){
+    void testUpdate() throws SQLException {
        inputStream = new ByteArrayInputStream("1\nClean code updated\n".getBytes());
        System.setIn(inputStream);
        bookService = new BookService();
@@ -146,7 +146,7 @@ public class BookServiceTest {
    }
 
    @Test
-    void testUpdateCategory(){
+    void testUpdateCategory() throws SQLException {
        inputStream = new ByteArrayInputStream("2\nFICTION\n".getBytes());
        System.setIn(inputStream);
        bookService = new BookService();
@@ -159,7 +159,7 @@ public class BookServiceTest {
 
 
 @Test
-    void testUpdateAuthor(){
+    void testUpdateAuthor() throws SQLException {
         inputStream = new ByteArrayInputStream("3\nKafka\n".getBytes());
         System.setIn(inputStream);
         bookService = new BookService();

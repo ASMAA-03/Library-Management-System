@@ -15,7 +15,6 @@ public class MemberDAO {
     public void addMember(Member member) throws SQLException {
 
         String sql = "INSERT INTO member (Name) VALUES (?)";
-
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
              ps.setString(1, member.getMemberName());
@@ -32,15 +31,23 @@ public void removeMember(int id) throws SQLException{
         }
 }
 
-public void searchMember(int id) throws SQLException{
-        String sql = "Select * from member where id =?";
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement ps = connection.prepareStatement(sql)){
-             ps.setInt(1,id);
-             ResultSet rs = ps.executeQuery();
+    public Member searchMember(int id) throws SQLException {
 
+        String sql = "SELECT * FROM member WHERE ID = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Member member = new Member(rs.getString("Name"));
+                member.setId(rs.getInt("ID"));
+                return member;
+            }
         }
-}
+        return null;
+    }
 
     public List<Member> displayAllMembers() throws SQLException {
 
