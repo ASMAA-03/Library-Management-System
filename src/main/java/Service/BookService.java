@@ -62,21 +62,23 @@ public class BookService {
         }
     }
 
-    public void displayBooksByCategory(Category category){
-        boolean found = false;
-        for (Book book : bookHashMap.values()){
-            if(book.getCategory() == category){
-                found = true;
-                System.out.println(category+" :"+ book.getBookName() + " " + book.getCategory() + " " + book.getAuthorName() + " "+ book.getStatus());
-            }
-        }
-        if(!found){
-            System.out.println("Book Not Found");
-        }
+    public Book displayBooksByCategory(Category category) throws SQLException {
+
+        List<Book> bookList = bookDAO.searchBookByCategory(category);
+
+        if(bookList == null){
+            System.out.println("no books with this category");
+            return null;
+        }else{
+            for (Book book : bookList) {
+                System.out.println(book.getBookName());
+            }        }
+
+        return book;
 
     }
     public void displayBooksByName(String bookName) throws SQLException {
-        Book book = bookDAO.searchBookByName(bookName);
+        Book book = bookDAO.displayBookByName(bookName);
 
             if(book.getBookName().toLowerCase().equals(bookName)){
                 System.out.println(bookName + " Exist ");
@@ -175,7 +177,7 @@ public class BookService {
             return;
         }
 
-      Book bookByName= bookDAO.searchBookByName(bookName);
+      Book bookByName= bookDAO.displayBookByName(bookName);
         if (bookByName == null) {
             System.out.println("Book not found");
             return;

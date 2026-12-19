@@ -82,7 +82,7 @@ public class BookDAO {
 
     //search book by name
 
-    public Book searchBookByName(String name) throws SQLException {
+    public Book displayBookByName(String name) throws SQLException {
 
         String sql = "select * from book where Book_Name = ?";
 
@@ -103,6 +103,33 @@ ps.setString(1,name);
         }
         return null;
     }
+
+    //search book by category
+
+public List<Book> searchBookByCategory(Category category) throws SQLException{
+        String sql = "select * from book where Category=?";
+         List<Book> bookList = new ArrayList<>();
+
+    try(Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement ps = connection.prepareStatement(sql)){
+
+        ps.setString(1, category.name());
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()){
+            Book book = new Book(
+                    rs.getString("Book_Name"),
+                    rs.getString("Author_Name"),
+                    Category.valueOf(rs.getString("Category").toUpperCase()));
+
+            bookList.add(book);
+            return bookList;
+        }
+    }
+    return null;
+
+}
+
 
 public void borrowBookByName(int bookID ,int memberID) throws SQLException {
     String sql = "UPDATE book SET Status = ?, Borrowed_By_Member = ? WHERE ID = ?";
