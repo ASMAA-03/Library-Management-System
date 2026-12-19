@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,27 +31,27 @@ public class MemberServiceTest {
     }
 
     @Test
-    void testAddMember(){
+    void testAddMember() throws SQLException {
         memberService.addNewMember(member);
         assertNotNull(memberService.searchByID(1));
     }
 
 
     @Test
-    void testRemoveMember(){
+    void testRemoveMember() throws SQLException {
         memberService.addNewMember(member);
         memberService.removeMember(1);
         assertNull(memberService.searchByID(1));
     }
 
     @Test
-    void testNonExisting(){
+    void testNonExisting() throws SQLException {
         memberService.removeMember(1);
         assertNull(memberService.searchByID(1));
     }
 
     @Test
-    void testDisplayMembers(){
+    void testDisplayMembers() throws SQLException {
         memberService.addNewMember(member);
         memberService.displayAllMember();
         String result = outputStream.toString();
@@ -58,25 +59,25 @@ public class MemberServiceTest {
     }
 
     @Test
-    void testDisplayNonExistingMember(){
+    void testDisplayNonExistingMember() throws SQLException {
         memberService.displayAllMember();
         String result = outputStream.toString();
         assertTrue(result.isEmpty());
     }
 
     @Test
-    void testSearchExistingMember(){
+    void testSearchExistingMember() throws SQLException {
         memberService.addNewMember(member);
         assertEquals("Asma" ,memberService.searchByID(1).getMemberName());
     }
 
     @Test
-    void testSearchNonExistingMember(){
+    void testSearchNonExistingMember() throws SQLException {
         assertNull(memberService.searchByID(2));
     }
 
     @Test
-    void testAddMultipleMembers(){
+    void testAddMultipleMembers() throws SQLException {
         memberService.addNewMember(member);
         Member member2 = new Member("Kafka");
         memberService.addNewMember(member2);
@@ -84,7 +85,7 @@ public class MemberServiceTest {
         assertEquals("Kafka",memberService.searchByID(2).getMemberName());
     }
     @Test
-    void testRemoveOneMember(){
+    void testRemoveOneMember() throws SQLException {
         memberService.addNewMember(member);
         Member member2 = new Member("Kafka");
         memberService.addNewMember(member2);

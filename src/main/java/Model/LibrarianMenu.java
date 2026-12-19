@@ -1,8 +1,10 @@
 package Model;
 
+import DAO.MemberDAO;
 import Service.BookService;
 import Service.MemberService;
 
+import java.sql.SQLException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -43,7 +45,10 @@ public class LibrarianMenu {
                         try {
                             String name = scan.nextLine();
                             if (name.matches("[a-zA-Z ]+")) {
-                                Member member = new Member(memberName);
+                               Member member = new Member(memberName);
+
+
+
                                 member.setMemberName(name);
                                 memberService.addNewMember( member);
 
@@ -53,6 +58,8 @@ public class LibrarianMenu {
                         } catch (InputMismatchException e) {
                             System.out.println("Invalid input special character Not Allowed");
 
+                        } catch (SQLException e) {
+                            throw new RuntimeException(e);
                         }
                         break;
                     }
@@ -144,6 +151,8 @@ public class LibrarianMenu {
             }catch(InputMismatchException e){
                 System.out.println("Invalid Input just Numbers Allowed");
                 scan.nextLine();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
             }
 
         }

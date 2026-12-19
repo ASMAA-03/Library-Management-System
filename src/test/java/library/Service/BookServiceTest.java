@@ -13,6 +13,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
+import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -86,7 +87,7 @@ public class BookServiceTest {
 
 
     @Test
-    void testBorrowBook(){
+    void testBorrowBook() throws SQLException {
         bookService.addBook(book);
         memberService.addNewMember(member);
        bookService.borrowBook(bookName ,memberService,memberID);
@@ -94,7 +95,7 @@ public class BookServiceTest {
     }
 
     @Test
-    void testBorrowNonExistingBook() {
+    void testBorrowNonExistingBook() throws SQLException {
         memberService.addNewMember(member);
           bookService.borrowBook("White nights",memberService,memberID);
             String result = outputStream.toString();
@@ -102,7 +103,7 @@ public class BookServiceTest {
     }
 
     @Test
-    void testReturningBook(){
+    void testReturningBook() throws SQLException {
       bookService.addBook(book);
       memberService.addNewMember(member);
       bookService.borrowBook(bookName,memberService,memberID);
